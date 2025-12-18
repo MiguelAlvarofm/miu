@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>miau</title>
+
+<!-- FAVICON CON EMOJI -->
+<link rel="icon" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+  <text y='0.9em' font-size='90'>🐱</text>
+</svg>">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --fondo:#fffaf0;
+  --texto:#6b5200;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:'Quicksand', sans-serif;
+  background:var(--fondo);
+  color:var(--texto);
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:50px 20px;
+}
+
+.hero h1{
+  font-family:'Pacifico', cursive;
+  font-size:2.6rem;
+}
+
+.hero p{
+  font-size:1.1rem;
+  max-width:600px;
+  margin-bottom:40px;
+}
+
+/* ---------- RAMO ---------- */
+.bouquet{
+  width:360px;
+  max-width:90%;
+  opacity:0;
+  transform:scale(0.6);
+  animation:
+    bouquetOpen 4s ease forwards,
+    heartbeat 3.5s ease-in-out infinite;
+  animation-delay:0s,4s;
+}
+
+.bouquet img{
+  width:100%;
+  border-radius:25px;
+}
+
+@keyframes bouquetOpen{
+  0%{transform:scale(0.6);opacity:0;}
+  60%{transform:scale(1.05);opacity:1;}
+  100%{transform:scale(1);opacity:1;}
+}
+
+@keyframes heartbeat{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.03);}
+  100%{transform:scale(1);}
+}
+
+/* ---------- SECCIONES ---------- */
+.section{
+  padding:70px 20px;
+  text-align:center;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .8s ease;
+}
+
+.section.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.section h2{
+  font-family:'Pacifico', cursive;
+  font-size:2rem;
+  margin-bottom:40px;
+}
+
+/* ---------- JARDÍN ---------- */
+.garden{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+  max-width:900px;
+  margin:auto;
+}
+
+.flower-card{
+  background:#fff3c4;
+  border-radius:28px;
+  padding:25px;
+  cursor:pointer;
+  transition:
+    box-shadow .3s ease,
+    transform .4s ease;
+  transform:scale(1);
+}
+
+.flower-card:hover{
+  box-shadow:0 15px 25px rgba(0,0,0,.12);
+}
+
+.flower-card.active{
+  transform:scale(1.05);
+}
+
+.cat-img{
+  width:90px;
+  height:90px;
+  object-fit:contain;
+  margin-bottom:10px;
+}
+
+/* CONTENIDO DESPLEGABLE SIN CORTES */
+.card-content{
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  transition:
+    grid-template-rows .6s ease,
+    opacity .4s ease;
+}
+
+.flower-card.active .card-content{
+  grid-template-rows:1fr;
+  opacity:1;
+}
+
+.card-content > div{
+  overflow:hidden;
+}
+
+.card-content strong{
+  display:block;
+  margin:10px 0;
+}
+
+.text{
+  font-size:.95rem;
+  line-height:1.6;
+}
+
+/* ---------- LÍNEA DEL TIEMPO ---------- */
+.timeline{
+  max-width:500px;
+  margin:auto;
+  font-size:1.05rem;
+}
+
+.timeline div{
+  margin:15px 0;
+}
+
+/* ---------- MENSAJE OCULTO ---------- */
+.secret button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ffe27a;
+  font-family:'Quicksand';
+  cursor:pointer;
+}
+
+.secret p{
+  max-width:500px;
+  margin:20px auto 0;
+  display:none;
+}
+
+/* ---------- CARTA ---------- */
+.letter{
+  background:#fff;
+  max-width:620px;
+  margin:auto;
+  padding:35px;
+  border-radius:30px;
+  box-shadow:0 20px 40px rgba(0,0,0,.1);
+  font-size:1.05rem;
+  line-height:1.7;
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+  padding:40px 20px;
+  text-align:center;
+  font-size:.95rem;
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <h1>Un año siendo felizmente maltratado por ti 💛</h1>
+  <p>Gracias por pegarme y aguantar mis estupideces</p>
+  <div class="bouquet">
+    <img src="https://media.falabella.com/falabellaPE/147084071_01/w=1500,h=1500,fit=pad">
+  </div>
+</section>
+
+<section class="section">
+  <h2>Nuestros pequeños momentos</h2>
+  <div class="garden">
+
+    <div class="flower-card">
+      <img class="cat-img" src="https://i.pinimg.com/originals/1d/40/0e/1d400e79e924b844848049f3e52172b2.jpg">
+      <div class="card-content">
+        <div>
+          <strong>Nuestros recuerdos</strong>
+          <div class="text">
+            Uno de los mejores recuerdos que tengo es cuando me dabas mi galleta en la secundaria. <br>
+            El otro fue cuando te tumbe en la arena xd aun recuerdo tu cara... que bonita te veias :3 <br>
+            Pero uno de mis mejores recuerdos siempre será tu olor y aún más el de tu cuello,
+            que fue el primero que olí.<br>
+            Qué rico :3
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flower-card">
+      <img class="cat-img" src="https://stickerly.pstatic.net/sticker_pack/M6DUfwweCC1PPhJ9HOcpw/DAS3U4/19/-869922692.png">
+      <div class="card-content">
+        <div>
+          <strong>Mi cariño</strong>
+          <div class="text">
+            Me gustas mucho, demasiado diría yo.
+            Tu brujería me afectó bastante.
+            Me gusta lo rara que eres y lo expresiva que eres con tu cara,
+            sin dejar de lado tu cara de desquiciada xd.<br><br>
+            No creo que sea necesario mencionar más.<br>
+            Te quiero :)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flower-card">
+      <img class="cat-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4uFqMjRiGnIzIBM_ST7bxsGWEJNWg7gBo0g&s">
+      <div class="card-content">
+        <div>
+          <strong>Nuestro futuro</strong>
+          <div class="text">
+            Aquí no hay mucho que colocar…<br>
+            Nuestra principal meta es tener 2 gatos y 2 perros,
+            o tal vez más o menos…<br><br>
+            Pero más que eso, es tener nuestro propio nido de amor,
+            nuestro puente; donde viviremos los dos y cuando nos falte comida
+            iré a mendigar, y estaremos juntos debajo del puente,
+            tapados con cartón mojado :3
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <h2>Nuestra historia</h2>
+  <div class="timeline">
+    <div>🐾 14/12/2024 — Fue cuando todo empezó</div>
+    <div>💛 Hoy — Sigues soportando mis tonterias</div>
+  </div>
+</section>
+
+<section class="section secret">
+  <button onclick="toggleSecret()">Lee un último mensaje 💌</button>
+  <p id="secretText">
+    Si lees esto…<br>
+    me debes un chocolate y me tienes que dar teta :)
+  </p>
+</section>
+
+<section class="section">
+  <h2>Para ti 💌</h2>
+  <div class="letter">
+    Hace mucho no programaba... Salio mas chafa de lo que pense jxhadh<br>
+    Pero en fin... espero que te haya gustado esta cosa simple, me tomo mas tiempo del que pense xd <br> 
+    Y no lo olvides....<br><br>
+    <strong>No estés triste, sonríe :)</strong>
+  </div>
+</section>
+
+<footer>Hecho con todo mi amor 💛</footer>
+
+<script>
+// Scroll reveal
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+},{threshold:0.2});
+sections.forEach(s=>observer.observe(s));
+
+// Gatitos: PC vs móvil
+const cards = document.querySelectorAll('.flower-card');
+cards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    const isMobile = window.innerWidth < 768;
+    if(isMobile){
+      cards.forEach(c=>{ if(c!==card) c.classList.remove('active'); });
+    }
+    card.classList.toggle('active');
+  });
+});
+
+// Mensaje secreto
+function toggleSecret(){
+  const t = document.getElementById('secretText');
+  t.style.display = t.style.display === 'block' ? 'none' : 'block';
+}
+</script>
+
+</body>
+</html>
